@@ -1,0 +1,69 @@
+<mvc:View
+    controllerName="todoapp.controller.Detail"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:wt="todoapp.control"
+    busyIndicatorDelay="0"
+>
+    <Page
+        title="{i18n>detail.pageTitle}"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <Panel
+                headerText="{i18n>detail.pageTitle}"
+                class="sapUiResponsiveMargin"
+                width="auto"
+            >
+                <VBox class="sapUiSmallMargin">
+                    <VBox class="sapUiTinyMarginBottom">
+                        <Label
+                            text="{i18n>detail.todoId}"
+                            design="Bold"
+                        />
+                        <Text text="{todo>/id}" />
+                    </VBox>
+                    <VBox class="sapUiTinyMarginBottom">
+                        <Label
+                            text="{i18n>detail.userId}"
+                            design="Bold"
+                        />
+                        <Text text="{todo>/userId}" />
+                    </VBox>
+                    <VBox class="sapUiTinyMarginBottom">
+                        <Label
+                            text="{i18n>todoList.columnTitle}"
+                            design="Bold"
+                        />
+                        <Text text="{todo>/title}" />
+                    </VBox>
+                    <VBox class="sapUiTinyMarginBottom">
+                        <Label
+                            text="{i18n>detail.status}"
+                            design="Bold"
+                        />
+                        <ObjectStatus
+                            text="{= ${todo>/completed} ? ${i18n>detail.completed} : ${i18n>detail.pending} }"
+                            state="{= ${todo>/completed} ? 'Success' : 'Warning' }"
+                        />
+                    </VBox>
+                    <VBox class="sapUiSmallMarginTop">
+                        <Label
+                            text="{i18n>detail.markAsCompleted}"
+                            design="Bold"
+                            class="sapUiTinyMarginBottom"
+                        />
+                        <Switch
+                            state="{todo>/completed}"
+                            change=".onToggleCompleted"
+                            customTextOn="{i18n>detail.completed}"
+                            customTextOff="{i18n>detail.pending}"
+                        />
+                    </VBox>
+                </VBox>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

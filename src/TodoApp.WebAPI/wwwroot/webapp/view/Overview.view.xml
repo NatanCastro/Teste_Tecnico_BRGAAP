@@ -1,0 +1,22 @@
+<mvc:View
+    controllerName="todoapp.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+>
+    <Page title="{i18n>home.pageTitle}">
+        <landmarkInfo>
+            <PageAccessibleLandmarkInfo
+                rootRole="Region"
+                rootLabel="{i18n>overview.rootLabel}"
+                contentRole="Main"
+                contentLabel="{i18n>overview.contentLabel}"
+                headerRole="Banner"
+                headerLabel="{i18n>overview.headerLabel}"
+            />
+        </landmarkInfo>
+        <content>
+            <mvc:XMLView viewName="todoapp.view.TodoList" />
+        </content>
+    </Page>
+</mvc:View>

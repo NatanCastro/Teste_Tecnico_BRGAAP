@@ -1,0 +1,172 @@
+<mvc:View
+    controllerName="todoapp.controller.TodoList"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    busyIndicatorDelay="0"
+>
+    <Table
+        id="todoList"
+        class="sapUiResponsiveMargin"
+        alternateRowColors="true"
+        width="auto"
+        headerText="{i18n>todoList.title}"
+        items="{
+            path: 'todos>/'
+        }"
+    >
+        <headerToolbar>
+            <Toolbar>
+                <Title text="{i18n>todoList.title}" />
+                <ToolbarSpacer />
+                <SearchField
+                    width="50%"
+                    value="{pagination>/query}"
+                    search=".onSearchTodos"
+                    liveChange=".onSearchTodos"
+                />
+            </Toolbar>
+        </headerToolbar>
+        <infoToolbar>
+            <OverflowToolbar>
+                <HBox alignItems="Center">
+                    <Button
+                        enabled="{= ${pagination>/pageNumber} > ${pagination>/minPage} }"
+                        icon="sap-icon://arrow-left"
+                        type="Emphasized"
+                        width="30px"
+                        press=".onPressPreviousPage"
+                        tooltip="{i18n>pagination.previousPage}"
+                    />
+                    <Text
+                        class="sapUiTinyMarginBeginEnd"
+                        text="{i18n>pagination.page} {pagination>/pageNumber} de {pagination>/totalPages}"
+                    />
+                    <Button
+                        enabled="{= ${pagination>/pageNumber} &lt; ${pagination>/totalPages} }"
+                        icon="sap-icon://arrow-right"
+                        type="Emphasized"
+                        width="30px"
+                        press=".onPressNextPage"
+                        tooltip="{i18n>pagination.nextPage}"
+                    />
+                </HBox>
+                <ToolbarSpacer />
+                <Select
+                    resetOnMissingKey="true"
+                    selectedKey="{pagination>/pageSize}"
+                    items="{pageSize>/}"
+                    change=".onSelectChangePaginationData"
+                >
+                    <core:Item
+                        key="{pageSize>}"
+                        text="{pageSize>}"
+                    />
+                </Select>
+                <ToolbarSpacer />
+                <Select
+                    resetOnMissingKey="true"
+                    selectedKey="{pagination>/orderBy}"
+                    items="{orderColumn>/}"
+                    change=".onSelectChangePaginationData"
+                >
+                    <core:Item
+                        key="{orderColumn>}"
+                        text="{
+                            path: 'orderColumn>',
+                            formatter: '.formatter.orderByFormatter'
+                        }"
+                    />
+                </Select>
+                <ToolbarSpacer />
+                <Select
+                    resetOnMissingKey="true"
+                    selectedKey="{pagination>/sortBy}"
+                    items="{sortType>/}"
+                    change=".onSelectChangePaginationData"
+                >
+                    <core:Item
+                        key="{sortType>}"
+                        text="{
+                                path: 'sortType>',
+                                formatter: '.formatter.sortByFormatter'
+                            }"
+                    />
+                </Select>
+                <ToolbarSpacer />
+                <Button
+                    icon="sap-icon://commission-check"
+                    text="{i18n>todoList.buttonSyncData}"
+                    type="Emphasized"
+                    press=".onSincronizeDataButtonPress"
+                />
+            </OverflowToolbar>
+        </infoToolbar>
+        <columns>
+            <Column
+                hAlign="End"
+                minScreenWidth="Small"
+                demandPopin="true"
+                width="5em"
+            >
+                <Text text="{i18n>todoList.columnId}" />
+            </Column>
+            <Column
+                hAlign="End"
+                minScreenWidth="Small"
+                demandPopin="true"
+                width="10em"
+            >
+                <Text text="{i18n>todoList.columnUserId}" />
+            </Column>
+            <Column>
+                <Text text="{i18n>todoList.columnTitle}" />
+            </Column>
+            <Column
+                minScreenWidth="Small"
+                demandPopin="true"
+                hAlign="Center"
+                width="8em"
+            >
+                <Text text="{i18n>todoList.columnCompleted}" />
+            </Column>
+            <Column
+                hAlign="Center"
+                minScreenWidth="Small"
+                demandPopin="true"
+                width="8em"
+            >
+                <Text text="{i18n>todoList.columnDetails}" />
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem
+                highlight="{= ${todos>completed} ? 'Success' : 'Warning' }"
+                highlightText="{todos>completed ? 'Completed' : 'Pending'}"
+            >
+                <cells>
+                    <ObjectNumber
+                        number="{todos>id}"
+                        emphasized="false"
+                    />
+                    <ObjectNumber
+                        number="{todos>userId}"
+                        emphasized="false"
+                    />
+                    <Text text="{todos>title}" />
+                    <CheckBox
+                        selected="{todos>completed}"
+                        displayOnly="true"
+                    />
+                    <Button
+                        icon="sap-icon://action"
+                        type="Emphasized"
+                        width="50px"
+                        tooltip="{i18n>todoList.tooltipDetails}"
+                        press=".onPress"
+                    />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</mvc:View>
