@@ -1,0 +1,10 @@
+{
+  "sqltools.connections": [
+    {
+      "previewLimit": 50,
+      "driver": "SQLite",
+      "name": "todoapp",
+      "database": "${workspaceFolder:TodoApp}/src/TodoApp.WebAPI/TodoApp.db"
+    }
+  ]
+}

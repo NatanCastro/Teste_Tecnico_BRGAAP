@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TodoApp.WebAPI/TodoApp.WebAPI.csproj" />
+    <Project Path="src/TodoApp.Domain/TodoApp.Domain.csproj" />
+    <Project Path="src/TodoApp.Application/TodoApp.Application.csproj" />
+    <Project Path="src/TodoApp.Infrastructure/TodoApp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TodoApp.IntegrationTests/TodoApp.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
