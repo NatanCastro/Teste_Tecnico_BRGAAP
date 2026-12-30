@@ -71,7 +71,7 @@ public class TodoHttpTests : IClassFixture<CustomWebApplicationFactory>, IAsyncL
   public async Task GetTodos_ShouldReturnAllTodos()
   {
     // Act
-    var response = await _httpClient.GetAsync("/api/todos?page=1&pageSize=200");
+    var response = await _httpClient.GetAsync("/api/todos?pageNumber=1&pageSize=200");
 
     // Assert
     Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -101,7 +101,7 @@ public class TodoHttpTests : IClassFixture<CustomWebApplicationFactory>, IAsyncL
   public async Task GetTodos_ShouldReturnPaginatedResults()
   {
     // Arrange
-    var url = "/api/todos?page=1&pageSize=15";
+    var url = "/api/todos?pageNumber=1&pageSize=15";
 
     // Act
     var response = await _httpClient.GetAsync(url);
@@ -120,7 +120,7 @@ public class TodoHttpTests : IClassFixture<CustomWebApplicationFactory>, IAsyncL
   public async Task GetTodos_WithTitleFilter_ShouldReturnFilteredResults()
   {
     // Arrange
-    var url = "/api/todos?title=delectus&page=1&pageSize=10";
+    var url = "/api/todos?query=delectus&pageNumber=1&pageSize=10";
 
     // Act
     var response = await _httpClient.GetAsync(url);
@@ -138,7 +138,7 @@ public class TodoHttpTests : IClassFixture<CustomWebApplicationFactory>, IAsyncL
   public async Task GetTodos_WithSorting_ShouldReturnSortedResults()
   {
     // Arrange
-    var url = "/api/todos?sort=userid&order=asc&page=1&pageSize=10";
+    var url = "/api/todos?orderBy=userid&sortBy=asc&pageNumber=1&pageSize=10";
 
     // Act
     var response = await _httpClient.GetAsync(url);
@@ -206,8 +206,8 @@ public class TodoHttpTests : IClassFixture<CustomWebApplicationFactory>, IAsyncL
   public async Task GetTodos_WithMultiplePages_ShouldReturnCorrectPagination()
   {
     // Arrange
-    var page1Url = "/api/todos?page=1&pageSize=10";
-    var page2Url = "/api/todos?page=2&pageSize=10";
+    var page1Url = "/api/todos?pageNumber=1&pageSize=10";
+    var page2Url = "/api/todos?pageNumber=2&pageSize=10";
 
     // Act
     var page1Response = await _httpClient.GetAsync(page1Url);
