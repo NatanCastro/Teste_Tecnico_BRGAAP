@@ -1,14 +1,14 @@
 # TodoApp API
 
-RESTful API para gerenciamento de tarefas (Todos) seguindo Clean Architecture com .NET 10 e SQL Server.
+RESTful API para gerenciamento de tarefas (Todos) seguindo Clean Architecture com .NET 10 e SQLite.
 
 ## 🚀 Tecnologias
 
 - **.NET 10**
-- **Entity Framework Core** com SQL Server
+- **Entity Framework Core** com SQLite
 - **Clean Architecture** (Domain, Application, Infrastructure, WebAPI)
 - **Swagger/OpenAPI** para documentação
-- **SQLite** para storage
+- **xUnit** com testes de integração
 
 ## 📋 Pré-requisitos
 
@@ -16,23 +16,19 @@ RESTful API para gerenciamento de tarefas (Todos) seguindo Clean Architecture co
 
 ## 🏃 Como Rodar
 
-### 1. Iniciar o SQL Server
-
-```bash
-docker-compose up -d
-```
-
-Isso iniciará um container SQL Server na porta 1433 com as credenciais:
-- **Usuário**: `sa`
-- **Senha**: `YourStrong!Passw0rd`
-
-### 2. Executar a Aplicação
+### 1. Executar a Aplicação
 
 ```bash
 dotnet run --project src/TodoApp.WebAPI
 ```
 
-> **Nota**: As migrations do banco de dados são aplicadas automaticamente ao iniciar a aplicação.
+> **Nota**: O banco é um arquivo SQLite (`TodoApp.db`), e as migrations são aplicadas automaticamente ao iniciar a aplicação. Não é preciso Docker.
+
+### 2. Rodar os testes
+
+```bash
+dotnet test
+```
 
 A API estará disponível em:
 - **HTTP**: http://localhost:5218
@@ -50,15 +46,15 @@ Carrega dados de https://jsonplaceholder.typicode.com/todos
 ### Listar Tarefas
 
 ```bash
-GET /api/todos?page=1&pageSize=10&title=expedita&sort=title&order=asc
+GET /api/todos?query=expedita&pageNumber=1&pageSize=10&orderBy=title&sortBy=asc
 ```
 
 **Query Parameters:**
-- `page`: número da página (padrão: 1)
-- `pageSize`: itens por página (padrão: 10, máx: 100)
-- `title`: filtrar por título (busca parcial)
-- `sort`: ordenar por campo (`id`, `userid`, `title`, `completed`)
-- `order`: ordem (`asc`, `desc`)
+- `query`: filtrar por título (busca parcial)
+- `pageNumber`: número da página (padrão: 1)
+- `pageSize`: itens por página (padrão e mínimo: 10, máximo: 100)
+- `orderBy`: campo de ordenação (`id`, `userid`, `title`, `iscompleted`)
+- `sortBy`: ordem (`asc`, `desc`)
 
 ### Buscar por ID
 
@@ -88,10 +84,10 @@ Cada usuário pode ter **no máximo 5 tarefas incompletas**. Ao tentar marcar um
 curl -X POST http://localhost:5218/api/todos/sync
 
 # 2. Listar com paginação
-curl "http://localhost:5218/api/todos?page=1&pageSize=5"
+curl "http://localhost:5218/api/todos?pageNumber=1&pageSize=10"
 
 # 3. Filtrar por título
-curl "http://localhost:5218/api/todos?title=expedita"
+curl "http://localhost:5218/api/todos?query=expedita"
 
 # 4. Buscar por ID
 curl http://localhost:5218/api/todos/1
@@ -111,7 +107,8 @@ TodoApp/
 │   ├── TodoApp.Application/     # Lógica de negócio e DTOs
 │   ├── TodoApp.Infrastructure/  # EF Core, repositórios
 │   └── TodoApp.WebAPI/          # Controllers e configuração
-├── docker-compose.yml           # SQL Server container
+├── tests/
+│   └── TodoApp.IntegrationTests/ # Testes de integração (xUnit)
 └── README.md
 ```
 
